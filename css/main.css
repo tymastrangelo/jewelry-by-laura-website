@@ -1,0 +1,503 @@
+/* =====================================================================
+   Jewelry by Laura, Marco Island FL
+   main.css
+
+   ASSET INVENTORY (files found in /assets at build time)
+   ---------------------------------------------------------------------
+   laura.png ............ owner portrait (Laura with dog)  -> img/laura.jpg
+   fb banner.png ........ old Facebook script banner over a blurry store
+                          photo; NOT a clean transparent logo. Header uses a
+                          styled Cormorant wordmark instead. See gap report.
+   image.png ............ gemstone pavé pendants        -> img/gemstone-pendants.jpg
+   image copy.png ....... black/white pavé drop set     -> img/pave-drop-set.jpg
+   image copy 2.png ..... gemstone drop earrings        -> img/gemstone-earrings.jpg
+   image copy 3.png ..... silver-tone mermaid necklace  -> img/mermaid-necklace.jpg
+   image copy 4.png ..... seahorse pendants (3 tones)   -> img/seahorse-pendants.jpg
+   image copy 5.png ..... nautilus + palm pendants      -> img/nautilus-palm-pendants.jpg
+   image copy 6.png ..... sand dollar pendants          -> img/sanddollar-pendants.jpg
+   image copy 7.png ..... sea-life pendants             -> img/sealife-pendants.jpg
+   image copy 8.png ..... gold fringe earrings + ring   -> img/gold-fringe-earrings.jpg
+   image copy 9.png ..... dolphin pendants (3 tones)    -> img/dolphin-pendants.jpg
+   image copy 10.png .... dolphin + blue cabochon       -> img/dolphin-larimar.jpg
+   image copy 11.png .... starfish necklaces (memory)   -> img/starfish-necklaces.jpg
+   image copy 12.png .... silver octopus/shark/starfish -> img/silver-octopus-set.jpg
+   image copy 13.png .... natural seashell necklaces    -> img/shell-necklaces.jpg
+   image copy 14.png .... turquoise deco set            -> img/turquoise-deco-set.jpg
+   image copy 15.png .... pavé cuffs + baroque pearls   -> img/pave-cuffs.jpg
+   image copy 16.png .... crystal wire necklace         -> img/crystal-wire-necklace.jpg
+   image copy 17.png .... blue triangle necklace        -> img/blue-triangle-necklace.jpg
+   image copy 18.png .... brushed gold disc set         -> img/brushed-gold-set.jpg
+   image copy 19.png .... mother-of-pearl earrings      -> img/pearl-teardrop-earrings.jpg
+
+   Processed outputs live in /img (JPEG, max 1000px, quality 62).
+   webp was skipped: the local toolchain (sips) has no webp encoder.
+   Add webp when a build step is available.
+
+   img/hero.jpg + img/hero-mobile.jpg: an AI-generated Marco Island Gulf-evening
+   MOOD image used behind the landing hero (not a photo of the actual resort).
+   CLIENT TODO: swap for a real Marco Island / storefront photo when available.
+   ===================================================================== */
+
+/* ---------- Tokens (Section 4 Design System) ---------- */
+:root {
+  --ink-navy: #101B2D;
+  --pearl: #F2F0EB;
+  --case-silver: #B9BDC4;
+  --laura-gold: #C4A24D;   /* 14K gold accent; sampled tone matches og/logo */
+  --gold-text: #7D611D;    /* darker gold for small text/links on LIGHT bg (passes AA 4.5:1) */
+  --deep-text: #1C2430;
+  --shadow-navy: #0A121F;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --maxw: 1120px;
+  --space: 8px;
+  --radius-btn: 2px;
+  --radius-card: 4px;
+
+  --pad-section: 64px;      /* mobile */
+  --header-h: 64px;
+}
+@media (min-width: 900px) {
+  :root { --pad-section: 112px; --header-h: 76px; }
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--deep-text);
+  background: var(--pearl);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+@media (min-width: 900px) { body { font-size: 18px; } }
+img { max-width: 100%; height: auto; display: block; }
+/* In-text links: accessible dark gold + underline so they never rely on color alone. */
+a { color: var(--gold-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+/* Links inside dark sections switch to pearl (underline kept for the same reason).
+   Buttons and link-arrows keep their own colors, so exclude them. */
+.section--navy a:not(.btn):not(.link-arrow),
+.hero a:not(.btn):not(.link-arrow),
+.site-footer a:not(.btn),
+.trust-panel a:not(.btn) { color: var(--pearl); }
+/* Structural / standalone links are not in-text: drop the underline. */
+.btn, .nav a, .nav-drawer a, .footer-nav a, .link-arrow, .case-card, .brand, .header-phone, .skip-link { text-decoration: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; margin: 0 0 .5em; }
+h1 { font-size: 34px; letter-spacing: 0.01em; }
+h2 { font-size: 26px; letter-spacing: 0.01em; }
+h3 { font-size: 20px; }
+p { margin: 0 0 1em; }
+@media (min-width: 900px) {
+  h1 { font-size: 52px; }
+  h2 { font-size: 36px; }
+  h3 { font-size: 24px; }
+}
+
+/* ---------- Accessibility helpers ---------- */
+:focus-visible { outline: 2px solid var(--laura-gold); outline-offset: 2px; border-radius: 2px; }
+.skip-link {
+  position: absolute; left: 8px; top: -64px; z-index: 200;
+  background: var(--laura-gold); color: var(--ink-navy);
+  padding: 10px 16px; border-radius: var(--radius-btn);
+  font-family: var(--font-body); font-weight: 500; transition: top .15s ease;
+}
+.skip-link:focus { top: 8px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Layout ---------- */
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+.section { padding: var(--pad-section) 0; }
+.section--navy {
+  color: var(--pearl);
+  background: linear-gradient(180deg, #0E1828 0%, var(--ink-navy) 100%);
+  position: relative;
+}
+.section--pearl { background: var(--pearl); color: var(--deep-text); }
+.section--navy h1, .section--navy h2, .section--navy h3 { color: var(--pearl); }
+.eyebrow {
+  font-family: var(--font-body); font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 13px; color: var(--gold-text);
+  margin: 0 0 16px; display: inline-flex; align-items: center; gap: 10px;
+}
+/* small gold tick before the eyebrow label for a touch of jewelry-case detail */
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .8; }
+.section--navy .eyebrow, .hero .eyebrow { color: var(--laura-gold); }
+.lead { font-size: 1.05em; }
+.measure { max-width: 65ch; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 26px;
+  font-family: var(--font-body); font-weight: 500; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  border-radius: var(--radius-btn); border: 1.5px solid transparent;
+  cursor: pointer; text-decoration: none; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn--primary { background: var(--laura-gold); color: var(--ink-navy); }   /* navy text passes AA */
+.btn--primary:hover { background: #d8bd6e; }
+.btn--ghost { background: transparent; color: var(--laura-gold); border-color: var(--laura-gold); }
+.btn--ghost:hover { background: rgba(196,162,77,0.12); }
+.btn--ghost-navy { background: transparent; color: var(--ink-navy); border-color: var(--ink-navy); }
+.btn--ghost-navy:hover { background: rgba(16,27,45,0.06); }
+.link-arrow {
+  font-family: var(--font-body); font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 13px; text-decoration: none; color: var(--gold-text);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.section--navy .link-arrow, .hero .link-arrow { color: var(--laura-gold); }
+.link-arrow:hover { text-decoration: underline; }
+.link-arrow::after { transition: transform .15s ease; }
+.link-arrow:hover::after { transform: translateX(3px); }
+.link-arrow::after { content: "\203A"; font-size: 1.3em; line-height: 1; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--ink-navy);
+  display: flex; align-items: center;
+  transition: box-shadow .2s ease, border-color .2s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled {
+  border-bottom-color: rgba(185,189,196,0.25);
+  box-shadow: 0 6px 24px rgba(10,18,31,0.45);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand {
+  font-family: var(--font-display); font-weight: 600; color: var(--pearl);
+  font-size: 22px; letter-spacing: 0.01em; text-decoration: none; line-height: 1;
+}
+.brand span { color: var(--laura-gold); }
+@media (min-width: 900px) { .brand { font-size: 26px; } }
+.nav { display: none; }
+.nav a {
+  color: var(--pearl); text-decoration: none; font-family: var(--font-body);
+  font-weight: 400; font-size: 15px; letter-spacing: 0.02em; padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--laura-gold); border-bottom-color: var(--laura-gold); }
+.header-phone {
+  color: var(--pearl); text-decoration: none; font-weight: 500; font-size: 15px;
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.header-phone:hover { color: var(--laura-gold); }
+.header-phone svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.header-phone .num { display: none; }
+.header-actions { display: flex; align-items: center; gap: 6px; }
+
+.nav-toggle {
+  background: none; border: 0; color: var(--pearl); cursor: pointer;
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-toggle svg { width: 26px; height: 26px; fill: currentColor; }
+
+@media (min-width: 900px) {
+  .nav { display: flex; gap: 28px; }
+  .nav-toggle { display: none; }
+  .header-phone .num { display: inline; }
+}
+
+/* Mobile drawer */
+.nav-drawer {
+  position: fixed; inset: var(--header-h) 0 auto 0; z-index: 99;
+  background: var(--ink-navy); border-bottom: 1px solid rgba(185,189,196,0.25);
+  transform: translateY(-110%); transition: transform .25s ease;
+  padding: 8px 0 20px;
+}
+.nav-drawer.open { transform: translateY(0); }
+.nav-drawer a {
+  display: block; color: var(--pearl); text-decoration: none;
+  padding: 14px 20px; font-size: 17px; border-bottom: 1px solid rgba(185,189,196,0.12);
+}
+.nav-drawer a:hover { color: var(--laura-gold); }
+@media (min-width: 900px) { .nav-drawer { display: none; } }
+
+/* page top offset for fixed header */
+main { padding-top: var(--header-h); }
+main.has-hero { padding-top: 0; }  /* navy hero sits under transparent-feel header */
+.hero-offset { padding-top: var(--header-h); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; color: var(--pearl);
+  /* "gleam on water": cool Gulf-evening glows over a deep navy vertical
+     gradient. No gold behind the text. Not flat. */
+  background:
+    radial-gradient(95% 75% at 85% 106%, rgba(63,110,150,0.22), transparent 60%),
+    radial-gradient(75% 60% at 18% 4%, rgba(86,124,158,0.13), transparent 56%),
+    linear-gradient(180deg, #0E1929 0%, var(--ink-navy) 58%, var(--shadow-navy) 100%);
+}
+.hero__inner { padding: calc(var(--header-h) + 48px) 0 64px; max-width: 620px; position: relative; z-index: 1; }
+@media (min-width: 900px) { .hero__inner { padding: calc(var(--header-h) + 88px) 0 104px; max-width: 600px; } }
+.hero h1 { color: var(--pearl); margin-bottom: 20px; }
+.hero p { color: var(--case-silver); font-size: 1.05em; max-width: 34em; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
+
+/* Landing hero: fill the space between the navbar and the bottom of the
+   screen, center the content, over a Marco Island Gulf-evening photo with a
+   left-weighted navy scrim so the text keeps strong contrast. */
+.hero--landing {
+  min-height: calc(100svh - var(--header-h));
+  display: flex; align-items: center;
+  background-color: var(--ink-navy);
+  background-image:
+    linear-gradient(90deg, rgba(16,27,45,0.95) 0%, rgba(16,27,45,0.82) 40%, rgba(16,27,45,0.42) 72%, rgba(16,27,45,0.62) 100%),
+    linear-gradient(180deg, rgba(16,27,45,0.30) 0%, rgba(10,18,31,0.55) 100%),
+    url("../img/hero-mobile.jpg");
+  background-size: cover;
+  background-position: 64% center;
+  background-repeat: no-repeat;
+}
+.hero--landing::before { content: none; }  /* photo carries the interest; drop the glow blob */
+@media (min-width: 700px) {
+  .hero--landing {
+    background-image:
+      linear-gradient(90deg, rgba(16,27,45,0.95) 0%, rgba(16,27,45,0.80) 42%, rgba(16,27,45,0.34) 74%, rgba(16,27,45,0.55) 100%),
+      linear-gradient(180deg, rgba(16,27,45,0.14) 0%, rgba(10,18,31,0.50) 100%),
+      url("../img/hero.jpg");
+    background-position: center;
+  }
+}
+.hero--landing .hero__inner { padding-top: 24px; padding-bottom: 24px; }
+/* slow, gentle drift of the cool Gulf glow; disabled under reduced motion */
+.hero::before {
+  content: ""; position: absolute; inset: auto -10% -25% -10%; height: 70%;
+  background: radial-gradient(closest-side, rgba(63,110,150,0.14), transparent);
+  filter: blur(12px); animation: gleam-drift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes gleam-drift {
+  from { transform: translate3d(-2%, 0, 0); opacity: .75; }
+  to   { transform: translate3d(5%, -2%, 0); opacity: 1; }
+}
+
+/* ---------- Proof strip ---------- */
+.proof { background: var(--pearl); border-top: 1px solid rgba(28,36,48,0.08); }
+.proof__inner {
+  display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+  padding: 36px 0;
+}
+.stars { color: var(--gold-text); font-weight: 500; letter-spacing: 0.04em;
+  text-transform: uppercase; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; }
+.stars b { font-weight: 600; }
+.proof blockquote { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.3; color: var(--deep-text); }
+.proof cite { display: block; font-family: var(--font-body); font-style: normal; font-size: 14px; color: #566; margin-top: 8px; letter-spacing: 0.02em; }
+@media (min-width: 900px) {
+  .proof__inner { flex-direction: row; align-items: center; gap: 40px; padding: 44px 0; }
+  .proof blockquote { font-size: 26px; }
+}
+
+/* ---------- Case cards + signature sweep (Section 4) ---------- */
+.card-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+.card-grid--three { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .card-grid--three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.case-card {
+  position: relative; border-radius: var(--radius-card); overflow: hidden;
+  background: var(--ink-navy); color: var(--pearl); text-decoration: none;
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(185,189,196,0.16);
+  box-shadow: 0 10px 30px rgba(10,18,31,0.25);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+@media (hover: hover) {
+  .case-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(196,162,77,0.55);
+    box-shadow: 0 18px 42px rgba(10,18,31,0.42);
+  }
+}
+.case-card__media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--shadow-navy); }
+.case-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.case-card__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.18) 50%, transparent 68%);
+  transform: translateX(-125%); transition: transform 900ms ease;
+}
+@media (hover: hover) { .case-card:hover .case-card__media::after { transform: translateX(125%); } }
+.case-card__media.in-view::after { transform: translateX(125%); }
+.case-card__label {
+  padding: 14px 16px 18px; font-family: var(--font-body); font-weight: 500;
+}
+.case-card__label .name { font-family: var(--font-display); font-size: 20px; color: var(--pearl); display: block; }
+.case-card__label .meta { font-size: 13px; color: var(--case-silver); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; display: block; }
+
+/* Big preview cards (home) */
+.case-card--feature .case-card__media { aspect-ratio: 3 / 4; }
+@media (min-width: 700px) { .case-card--feature .case-card__media { aspect-ratio: 4 / 5; } }
+
+/* PHOTO COMING placeholder card */
+.photo-coming {
+  aspect-ratio: 4 / 5; background: var(--ink-navy); border: 1px solid rgba(185,189,196,0.25);
+  border-radius: var(--radius-card); display: flex; align-items: center; justify-content: center;
+  color: var(--case-silver); font-family: var(--font-body); font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px;
+}
+
+/* ---------- Split section ---------- */
+.split { display: grid; gap: 32px; }
+.split img { border-radius: var(--radius-card); box-shadow: 0 12px 30px rgba(10,18,31,0.18); }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 55% 45%; align-items: center; gap: 56px; }
+  .split--reverse > :first-child { order: 2; }
+}
+
+/* Quote block */
+.pull-quote { border-left: 2px solid var(--laura-gold); padding-left: 20px; margin: 24px 0 0; }
+.pull-quote blockquote { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.35; }
+.pull-quote cite { display: block; font-style: normal; font-family: var(--font-body); font-size: 14px; color: var(--case-silver); margin-top: 10px; letter-spacing: 0.02em; }
+.section--pearl .pull-quote cite { color: #566; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--ink-navy); color: var(--case-silver); padding: 56px 0 40px; font-size: 15px; }
+.site-footer a { color: var(--pearl); }  /* in-text links keep base underline; nav list cleared via exclusion list */
+.site-footer a:hover { color: var(--laura-gold); }
+.footer-grid { display: grid; gap: 28px; }
+@media (min-width: 700px) { .footer-grid { grid-template-columns: 1.4fr 1fr; } }
+.footer-brand { font-family: var(--font-display); font-size: 24px; color: var(--pearl); margin-bottom: 12px; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 0; padding: 0; list-style: none; }
+.footer-lines p { margin: 0 0 6px; }
+.footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(185,189,196,0.18); font-size: 13px; color: var(--case-silver); }
+
+/* ---------- Sticky mobile CTA bar ---------- */
+.mobile-cta {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--ink-navy); border-top: 1px solid rgba(185,189,196,0.25);
+}
+.mobile-cta .btn { flex: 2; min-height: 46px; font-size: 13px; padding: 10px 12px; }
+.mobile-cta .btn--ghost { flex: 1; color: var(--pearl); border-color: rgba(242,240,235,0.5); }
+.mobile-cta .btn--ghost:hover { background: rgba(242,240,235,0.08); }
+body.has-mobile-cta { padding-bottom: 76px; }
+@media (min-width: 768px) { .mobile-cta { display: none; } body.has-mobile-cta { padding-bottom: 0; } }
+
+/* ---------- Forms (Find My Piece) ---------- */
+.form-layout { display: grid; gap: 32px; }
+@media (min-width: 900px) { .form-layout { grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; } }
+.form-card {
+  background: #fff; border: 1px solid rgba(28,36,48,0.10); border-radius: var(--radius-card);
+  padding: 24px; box-shadow: 0 12px 30px rgba(16,27,45,0.06);
+}
+@media (min-width: 700px) { .form-card { padding: 32px; } }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-family: var(--font-body); font-weight: 500; font-size: 14px;
+  letter-spacing: 0.03em; margin-bottom: 8px; color: var(--deep-text); }
+.field .req { color: var(--laura-gold); }
+.field input, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; font-family: var(--font-body); font-size: 16px;
+  color: var(--deep-text); background: var(--pearl); border: 1.5px solid rgba(28,36,48,0.2);
+  border-radius: var(--radius-btn);
+}
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.field input[type="file"] { padding: 10px; background: #fff; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--laura-gold); outline-offset: 1px; border-color: var(--laura-gold); }
+.field .hint { font-size: 13px; color: #667; margin-top: 6px; }
+.field .error-msg { display: none; color: #9a2b2b; font-size: 13px; margin-top: 6px; }
+.field.has-error input, .field.has-error textarea { border-color: #9a2b2b; }
+.field.has-error .error-msg { display: block; }
+.form-note { font-size: 14px; color: #556; margin-top: 4px; }
+.form-status { border-radius: var(--radius-card); padding: 18px 20px; margin-bottom: 20px; font-size: 15px; }
+.form-status[hidden] { display: none; }
+.form-status--ok { background: rgba(196,162,77,0.14); border: 1px solid var(--laura-gold); color: var(--deep-text); }
+.form-status--err { background: rgba(154,43,43,0.08); border: 1px solid #9a2b2b; color: #6e1f1f; }
+.trust-panel { background: var(--ink-navy); color: var(--pearl); border-radius: var(--radius-card); padding: 28px; }
+.trust-panel h2 { color: var(--pearl); font-size: 22px; }
+.trust-panel blockquote { font-family: var(--font-display); font-size: 20px; line-height: 1.35; margin: 0 0 8px; }
+.trust-panel cite { font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--case-silver); letter-spacing: 0.02em; }
+
+/* ---------- Hours table ---------- */
+.hours-table { width: 100%; border-collapse: collapse; max-width: 460px; }
+.hours-table th, .hours-table td { text-align: left; padding: 12px 8px; border-bottom: 1px solid rgba(28,36,48,0.12); font-size: 16px; }
+.hours-table th { font-family: var(--font-body); font-weight: 500; }
+.hours-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours-table tr.today { background: rgba(196,162,77,0.16); }
+.hours-table tr.today th, .hours-table tr.today td { font-weight: 600; }
+.hours-table tr.today th::after { content: " · Today"; color: var(--laura-gold); font-weight: 600; }
+
+/* ---------- Map ---------- */
+.map-embed { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-card); overflow: hidden; background: var(--ink-navy); box-shadow: 0 12px 30px rgba(16,27,45,0.12); }
+.map-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Team ---------- */
+.team-grid { display: grid; gap: 24px; }
+@media (min-width: 700px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+.team-card { background: #fff; border: 1px solid rgba(28,36,48,0.08); border-radius: var(--radius-card); overflow: hidden; box-shadow: 0 10px 26px rgba(16,27,45,0.06); }
+.team-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.team-card .body { padding: 20px 22px 24px; }
+.team-card h3 { margin-bottom: 4px; }
+.team-card .role { text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; color: var(--laura-gold); }
+
+/* ---------- Materials block ---------- */
+.notice-block { background: #fff; border: 1px solid rgba(28,36,48,0.10); border-left: 3px solid var(--laura-gold); border-radius: var(--radius-card); padding: 24px 26px; }
+
+/* ---------- 404 ---------- */
+.error-page { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.error-page .code { font-family: var(--font-display); font-size: 96px; color: var(--laura-gold); line-height: 1; }
+
+/* ---------- Utilities ---------- */
+.stack > * + * { margin-top: 16px; }
+.mt-32 { margin-top: 32px; }
+.center { text-align: center; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- Polish ---------- */
+/* Proof strip: a gold accent edge so the pearl band is not a plain block */
+.proof { border-left: 3px solid var(--laura-gold); }
+.proof__inner blockquote { position: relative; }
+
+/* Primary button gets a soft gold lift */
+.btn--primary { box-shadow: 0 6px 18px rgba(196,162,77,0.28); }
+.btn--primary:hover { box-shadow: 0 8px 22px rgba(196,162,77,0.38); }
+
+/* Section headings get a short gold rule underneath (a jewelry-case detail).
+   Excludes sidebar/notice/team/card headings so it stays a section-level mark. */
+.section h2::after {
+  content: ""; display: block; width: 52px; height: 2px; margin-top: 16px;
+  background: linear-gradient(90deg, var(--laura-gold), rgba(196,162,77,0.18));
+}
+.trust-panel h2::after, .notice-block h2::after, .team-card h2::after { content: none; }
+
+/* ---------- Page transitions ----------
+   Native cross-document View Transitions (Chrome/Edge): a clean crossfade
+   between pages, with the header kept in place. Progressive enhancement:
+   browsers without support simply navigate normally. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: vt-fade-out .22s ease both; }
+::view-transition-new(root) { animation: vt-fade-in .30s ease both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* First-load fade-in for main content (also covers no-View-Transitions browsers) */
+main { animation: page-enter .5s ease both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Motion policy (Section 4) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .hero::before { animation: none; }
+  main { animation: none; opacity: 1; transform: none; }
+  .case-card__media::after {
+    transform: none;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.10), transparent 42%);
+  }
+  .nav-drawer { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

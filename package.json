@@ -1,0 +1,10 @@
+{
+  "name": "jewelry-by-laura",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site for Jewelry by Laura, Marco Island FL",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "python3 -m http.server 8080"
+  }
+}
